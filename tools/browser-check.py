@@ -36,6 +36,12 @@ def check(engine):
     page.route('**/*', intercept)
     page.goto(base)
     assert page.locator('.cookie-actions button').all_inner_texts() == ['Elfogadom','Elutasítom']
+    for width in (320, 480, 768, 1440):
+        page.set_viewport_size(dict(width=width,height=840))
+        box = page.locator('.cookie-banner').bounding_box()
+        viewport = page.evaluate('document.documentElement.clientWidth')
+        assert abs(viewport-box['x']-box['width']-(12 if viewport<=540 else 18)) < 1
+    assert page.locator('#referenciak + #velemenyek a').get_attribute('href').endswith('263694768723265705')
     page.click('.cookie-actions button[value=no]')
     page.reload()
     assert not tracking and not page.is_visible('.cookie-banner')
