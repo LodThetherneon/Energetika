@@ -692,28 +692,23 @@ html.drawer-open,html:has(#cookie-settings[open]){overflow:hidden}
 .energy-cta .tip .body{fill:var(--c2);stroke:var(--c2)}
 .grant-contact .btn.energy-cta{--c1:#f4fffb;--c2:#cdeedd;color:#113e34;background:none}
 #contactForm .btn.energy-cta{padding:0}#contactForm .btn.energy-cta{min-width:0;gap:0}#contactForm .energy-cta .label{flex:1;min-width:0;justify-content:center;text-align:center;white-space:normal;line-height:1.2}
-.energy-cta .label::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff42 50%,transparent 65%);transform:translateX(-110%)}
+/* Fényes csík: az egész nyílon (a csíkokon is) végigfut, a nyíl alakjára maszkolva */
+.btn.energy-cta{--m0:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2090%2060%27%3E%3Cg%20stroke=%27black%27%20stroke-width=%272%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M0%201h1l27%2029L1%2059H0z%27/%3E%3Cpath%20d=%27M6.5%201h13l27%2029-27%2029h-13l27-29z%27/%3E%3Cpath%20d=%27M26%201h9.5l27%2029-27%2029h-9.5l27-29z%27/%3E%3Cpath%20d=%27M42%201h6l27%2029-27%2029h-6l27-29z%27/%3E%3C/g%3E%3C/svg%3E");--m1:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20110%2060%27%3E%3Cg%20stroke=%27black%27%20stroke-width=%272%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M0%201h1l27%2029L1%2059H0z%27/%3E%3Cpath%20transform=%27translate(4.5)%27%20d=%27M6.5%201h13l27%2029-27%2029h-13l27-29z%27/%3E%3Cpath%20transform=%27translate(9)%27%20d=%27M26%201h9.5l27%2029-27%2029h-9.5l27-29z%27/%3E%3Cpath%20transform=%27translate(13.5)%27%20d=%27M42%201h6l27%2029-27%2029h-6l27-29z%27/%3E%3C/g%3E%3C/svg%3E");--tm:var(--m0);--mw:calc(var(--h) * 1.5);--ext:0px}
+.btn.energy-cta::after{content:"";position:absolute;top:0;bottom:0;left:0;right:var(--ext);pointer-events:none;border-radius:var(--r) 0 0 var(--r);background:linear-gradient(105deg,transparent 40%,#ffffff4d 50%,transparent 60%) 100% 0/250% 100% no-repeat;-webkit-mask:linear-gradient(#000 0 0) 0 0/calc(100% - var(--mw)) 100% no-repeat,var(--tm) 100% 0/var(--mw) 100% no-repeat;mask:linear-gradient(#000 0 0) 0 0/calc(100% - var(--mw)) 100% no-repeat,var(--tm) 100% 0/var(--mw) 100% no-repeat}
 .btn.energy-cta .tip{width:calc(var(--h) * 1.5);height:var(--h);margin-left:-.5px;overflow:visible;stroke-width:2;stroke-linejoin:round;transition:none}
 .energy-cta .tip path{transition:transform .45s var(--ease)}
 .energy-cta .c2{transition-delay:.04s}.energy-cta .c3{transition-delay:.08s}
 @media(hover:hover){
  .btn.energy-cta:hover{transform:translateY(-3px);filter:drop-shadow(0 16px 18px #073f3842) drop-shadow(0 3px 12px #8cc63f38);box-shadow:none}
  .btn.energy-cta:hover .tip{transform:none}
- .energy-cta:hover .label::after{transform:translateX(110%);transition:transform .8s var(--ease)}
+ .btn.energy-cta:hover{--tm:var(--m1);--mw:calc(var(--h) * 11 / 6);--ext:calc(var(--h) / -3)}
+ .btn.energy-cta:hover::after{background-position-x:0%;transition:background-position .9s cubic-bezier(.4,0,.2,1)}
  .energy-cta:hover .c1{--o:4.5px}.energy-cta:hover .c2{--o:9px}.energy-cta:hover .c3{--o:13.5px}
 }
 .energy-cta .tip path[class]{transform:translateX(var(--o,0))}
 .btn.energy-cta:active{transform:translateY(-1px) scale(.97);filter:drop-shadow(0 5px 8px #073f3838)}
-.energy-cta.fire{animation:cta-press .62s var(--ease)}
-.energy-cta.fire .tip path[class]{animation:cta-shot .62s cubic-bezier(.5,0,.3,1) both}
-.energy-cta.fire .c2{animation-delay:.06s}.energy-cta.fire .c3{animation-delay:.12s}
-.energy-cta.fire .label::after{animation:cta-shine .62s var(--ease)}
-@keyframes cta-press{30%{transform:scale(.96)}62%{transform:translateX(4px) scale(1.01)}}
-@keyframes cta-shot{
- 40%{transform:translateX(calc(var(--o,0px) + 30px));opacity:0}
- 41%{transform:translateX(-18px);opacity:0}
- 100%{transform:translateX(var(--o,0));opacity:1}}
-@keyframes cta-shine{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+.btn.energy-cta.fire::after{animation:cta-shine .6s cubic-bezier(.4,0,.2,1)}
+@keyframes cta-shine{from{background-position-x:100%}to{background-position-x:0%}}
 @media(max-width:700px){.copy .actions{flex-wrap:wrap;row-gap:12px}.btn.energy-cta{--h:52px;--r:15px}.energy-cta .label{padding:0 8px 0 18px}}
 @media(max-width:365px){.energy-cta .label{padding:0 6px 0 13px}}
 @media(max-width:420px){.btn.energy-cta{max-width:100%;min-width:0}.energy-cta .label{min-width:0;white-space:normal;line-height:1.15}}
