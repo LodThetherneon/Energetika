@@ -46,6 +46,7 @@ def check(engine):
     page.reload()
     assert not tracking and not page.is_visible('.cookie-banner')
     page.click('footer .cookie-open')
+    page.wait_for_selector('#settings-title:focus')
     page.click('.reset-settings')
     page.click('.cookie-actions button[value=yes]')
     page.wait_for_function("document.cookie.includes('_ga=')")
@@ -92,6 +93,15 @@ def check(engine):
     page.goto(base)
     page.set_viewport_size(dict(width=390,height=844))
     page.click('#toggle')
+    page.wait_for_selector('.drawer-panel:focus')
+    assert page.evaluate("""() => {
+        const mid = el => (el.getBoundingClientRect().left + el.getBoundingClientRect().right)/2
+        const center = mid(document.querySelector('.copy'))
+        const buttons = document.querySelectorAll('.copy .btn')
+        return [...document.querySelectorAll('.copy .person,.copy p,.copy .grant-link')].every(el=>Math.abs(mid(el)-center)<1)
+            && Math.abs((buttons[0].getBoundingClientRect().left+buttons[1].getBoundingClientRect().right)/2-center)<1
+            && getComputedStyle(document.querySelector('.copy h1')).textAlign==='center'
+    }""")
     page.click('#mobile-menu a[href="#referenciak"]')
     assert not page.is_visible('#mobile-menu')
     page.locator('.rail a').first.click()
@@ -100,6 +110,7 @@ def check(engine):
         page.keyboard.press('ArrowRight')
     page.keyboard.press('Escape')
     page.click('form .btn')
+    page.wait_for_selector('form [aria-invalid=true]')
     assert not submissions and page.locator('[aria-invalid=true]').count() == 8
     for key,value in dict(name='Teszt Elek',email='test@example.org',phone='+36 20 123 4567',telepules='Győr',message='a'*2000,propertySize='80').items():
         page.fill('[name='+key+']',value)

@@ -20,8 +20,8 @@
   settings.innerHTML = `
     <div class="settings-body">
       <div class="cookie-heading">
-        <h2 id="settings-title">Sütibeállítások</h2>
-        <button class="settings-close" aria-label="Bezárás" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+        <h2 id="settings-title" tabindex="-1" autofocus>Sütibeállítások</h2>
+        <button class="settings-close" aria-label="Bezárás"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
       </div>
       <p>A megjelenést és a sütikkel kapcsolatos döntését a böngésző jegyzi meg.</p>
       <label class="measurement-switch">Látogatottságmérés<input type="checkbox" role="switch"></label>

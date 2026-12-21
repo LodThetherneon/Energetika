@@ -30,8 +30,8 @@ document.addEventListener('DOMContentLoaded', () => {
   drawer.id = 'mobile-menu'
   drawer.setAttribute('aria-label', 'Menü')
   drawer.innerHTML = `
-    <div class="drawer-panel">
-      <button class="drawer-close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg>Bezárás</button>
+    <div class="drawer-panel" tabindex="-1" autofocus>
+      <button class="drawer-close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg>Bezárás</button>
       <nav aria-label="Mobilmenü"></nav>
       <a class="drawer-phone" href="tel:+36202289575">+36 20 228 9575</a>
     </div>`
