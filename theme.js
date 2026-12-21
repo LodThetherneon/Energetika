@@ -111,3 +111,22 @@ document.addEventListener('click', event => {
 document.addEventListener('animationend', event => {
   if (event.animationName === 'cta-press') event.target.classList.remove('fire')
 })
+// Vissza az oldal tetejére: csak kellő görgetés után jelenik meg
+document.addEventListener('DOMContentLoaded', () => {
+  const up = document.createElement('button')
+  up.type = 'button'
+  up.className = 'to-top'
+  up.title = 'Vissza az oldal tetejére'
+  up.setAttribute('aria-label', up.title)
+  up.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>'
+  document.body.append(up)
+  const update = () => up.classList.toggle('show', scrollY > Math.max(600, innerHeight * 1.1))
+  addEventListener('scroll', update, {passive:true})
+  addEventListener('resize', update)
+  update()
+  up.onclick = () => {
+    const instant = matchMedia('(prefers-reduced-motion: reduce)').matches
+    scrollTo({top:0, behavior:instant ? 'auto' : 'smooth'})
+    document.querySelector('header .brand')?.focus({preventScroll:true})
+  }
+})

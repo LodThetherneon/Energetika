@@ -656,7 +656,7 @@ html.drawer-open,html:has(#cookie-settings[open]){overflow:hidden}
 .save-settings{height:50px;width:100%;font-size:15px;padding-inline:8px}
 .reset-settings{margin:12px auto 0;font-size:14px}
 @media(max-width:540px){
- .cookie-banner,.cookie-notice{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:min(350px,calc(100% - 24px));padding:14px 16px}
+ .cookie-banner,.cookie-notice{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:auto;margin:0 auto;padding:14px 16px}
  .cookie-banner p{font-size:13px;margin:4px 0 12px}
 }
 @media(forced-colors:active){.measurement-switch input{appearance:auto}}
@@ -717,3 +717,17 @@ html.drawer-open,html:has(#cookie-settings[open]){overflow:hidden}
 @media(max-width:700px){.copy .actions{flex-wrap:wrap;row-gap:12px}.btn.energy-cta{--h:52px;--r:15px}.energy-cta .label{padding:0 8px 0 18px}}
 @media(max-width:365px){.energy-cta .label{padding:0 6px 0 13px}}
 @media(max-width:420px){.btn.energy-cta{max-width:100%;min-width:0}.energy-cta .label{min-width:0;white-space:normal;line-height:1.15}}
+/* Vissza az oldal tetejére */
+button.to-top{position:fixed;z-index:3;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));
+ width:50px;height:50px;justify-content:center;border-radius:16px;color:#fff;border:1px solid #ffffff2e;
+ background:linear-gradient(145deg,#1a8466,#0d4a44);box-shadow:0 8px 22px #073f3840,inset 0 1px 1px #ffffff47;
+ opacity:0;visibility:hidden;transform:translateY(14px) scale(.9);
+ transition:opacity .3s,transform .4s var(--ease),box-shadow .3s,visibility 0s .4s}
+.dark button.to-top{background:linear-gradient(145deg,#1f9a76,#0f5148);color:#fff;border-color:#ffffff33;box-shadow:0 8px 22px #0006,inset 0 1px 1px #ffffff40}
+button.to-top.show{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .4s var(--ease),box-shadow .3s,visibility 0s}
+button.to-top svg{width:22px;height:22px;stroke-width:2.2}
+@media(hover:hover){button.to-top.show:hover{transform:translateY(-3px);box-shadow:0 14px 28px #073f384d,0 0 0 4px #8cc63f2e,inset 0 1px 1px #ffffff47}}
+button.to-top.show:active{transform:scale(.94)}
+body:has(.cookie-banner:not([hidden])) button.to-top,body:has(.cookie-notice:not([hidden])) button.to-top,html.drawer-open button.to-top{opacity:0;visibility:hidden}
+@media(max-width:540px){button.to-top{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:46px;height:46px;border-radius:14px}}
+@media print{button.to-top{display:none}}
