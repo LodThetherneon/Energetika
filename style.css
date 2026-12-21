@@ -302,7 +302,7 @@ header #theme:hover,header .call:hover{color:var(--accent)}
  .btn:not(.glass):hover::before{transform:translateX(105%);transition:transform .75s var(--ease)}
  .btn:not(.glass):hover svg{transform:translateX(4px)}
 }
-#kezdolap .villa{left:auto;width:66%;mask-image:linear-gradient(90deg,transparent,#000 38%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%)}
+#kezdolap .villa{left:auto;width:59%;mask-image:linear-gradient(90deg,transparent,#000 38%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%)}
 .stats svg,.call svg{color:#10715a}
 @media(min-width:931px) and (max-width:1190px){
 
@@ -726,4 +726,45 @@ button.to-top svg{width:22px;height:22px;stroke-width:2.2}
 button.to-top.show:active{transform:scale(.94)}
 body:has(.cookie-banner:not([hidden])) button.to-top,body:has(.cookie-notice:not([hidden])) button.to-top,html.drawer-open button.to-top{opacity:0;visibility:hidden}
 @media(max-width:540px){button.to-top{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:46px;height:46px;border-radius:14px}}
-@media print{button.to-top{display:none}}
+@media print{button.to-top{display:none}}/* Liquid glass dock */
+.stats.glass{
+ background:linear-gradient(180deg,#ffffffa6 0%,#ffffff66 38%,#ffffff52 62%,#ffffff75 100%);
+ border-color:#ffffff59;
+ box-shadow:inset 0 1px 0 #ffffffcc,inset 0 -1px 1px #ffffff59,inset 0 20px 30px -24px #ffffffa6,inset 0 -16px 26px -24px #0d3b2e26,0 16px 44px #0f2e241f,0 3px 10px #0f2e2412;
+ -webkit-backdrop-filter:blur(18px) saturate(160%);
+ backdrop-filter:blur(18px) saturate(160%)
+}
+.summary::after{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:26px;padding:1.5px;
+ background:linear-gradient(135deg,#ffffffb3,#ffffff33 24%,#ffffff0a 50%,#ffffff26 76%,#ffffff99);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+ mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)
+}
+.dark .stats.glass{
+ background-color:#16161857;
+ background-image:linear-gradient(180deg,#ffffff1a 0%,#ffffff08 40%,#ffffff03 62%,#ffffff0d 100%);
+ border-color:#ffffff1f;
+ box-shadow:inset 0 1px 0 #ffffff40,inset 0 -1px 1px #ffffff14,inset 0 20px 30px -26px #ffffff2e,inset 0 -16px 26px -24px #0000004d,0 20px 54px #00000080,0 3px 10px #0000004d;
+ -webkit-backdrop-filter:blur(20px) saturate(150%) brightness(.85);
+ backdrop-filter:blur(20px) saturate(150%) brightness(.85)
+}
+.dark .summary::after{background:linear-gradient(135deg,#ffffff5c,#ffffff1a 24%,#ffffff05 50%,#ffffff12 76%,#ffffff4d)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .stats.glass{background:#f0f7ffed}
+ .dark .stats.glass{background:#1c1c1ee6}
+}
+@media(max-width:700px){.summary::after{border-radius:20px}}
+/* Hero: indented copy and seamless image fade */
+@media(min-width:701px){
+ .copy{padding-left:clamp(28px,3.2vw,60px)}
+ .dark #kezdolap{background:#000}
+ #kezdolap .villa{
+  -webkit-mask-image:linear-gradient(90deg,#0000,#00000008 6%,#0000001f 12%,#00000047 19%,#0000007d 26%,#000000b5 33%,#000000e0 40%,#000000f7 47%,#000 54%);
+  mask-image:linear-gradient(90deg,#0000,#00000008 6%,#0000001f 12%,#00000047 19%,#0000007d 26%,#000000b5 33%,#000000e0 40%,#000000f7 47%,#000 54%)
+ }
+ #kezdolap .villa::after{
+  content:"";position:absolute;inset:0 auto 0 0;width:50%;z-index:1;pointer-events:none;
+  -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
+  -webkit-mask-image:linear-gradient(90deg,#000 45%,transparent);mask-image:linear-gradient(90deg,#000 45%,transparent)
+ }
+}

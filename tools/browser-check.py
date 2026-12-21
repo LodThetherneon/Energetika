@@ -79,7 +79,7 @@ def check(engine):
               return {
                 overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,
                 header:['header','.brand','header nav','#theme','#toggle'].flatMap(s=>[box(s).x,box(s).width,box(s).height]),
-                left:box('main h1').x, logo:box('.brand').x,
+                left:box('main h1').x, logo:box('.brand').x, indent:parseFloat(getComputedStyle(document.querySelector('.copy')||document.body).paddingLeft)||0,
                 overlapped:box('header nav').width && (box('header nav').left < box('.brand').right || box('header nav').right > box('header .call').left + 1),
                 right:box('#theme').right-h.right
               }
@@ -88,7 +88,7 @@ def check(engine):
             expected = positions.setdefault(width,result['header'])
             assert max(abs(a-b) for a,b in zip(expected,result['header']))<1,(f,width,result)
             if f.stem in ('index','tanusitvany','palyazatiras'):
-                assert abs(result['left']-result['logo'])<1,(f,width,result)
+                assert abs(result['left']-result['indent']-result['logo'])<1,(f,width,result)
     assert canonical == {e.text for e in ET.parse(root/'sitemap.xml').findall('.//{*}loc')}
     page.goto(base)
     page.set_viewport_size(dict(width=390,height=844))
