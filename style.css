@@ -551,8 +551,9 @@ dialog img{max-height:calc(95svh - 155px)}
  .villa{animation:unveil 1.15s var(--ease) backwards}
  .stats::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(112deg,transparent 36%,#ffffff70 48%,transparent 60%);background-size:320% 100%;animation:reflection 1.55s .52s var(--ease) both}
  .grant-intro figure,.program-hero figure{animation:unveil 1s var(--ease) backwards}
- .grant-intro h1,.program-hero h1,.certificate h1{animation:intro-rise .8s var(--ease) backwards}
+ .grant-intro h1,.program-hero h1,.certificate h1{animation:title-in .32s cubic-bezier(.2,.8,.2,1) backwards}
 }
+@keyframes title-in{from{opacity:0;transform:translateY(6px)}}
 @keyframes intro-rise{from{opacity:0;transform:translateY(22px) scale(.98);filter:blur(4px)}}
 @keyframes unveil{from{opacity:.3;transform:scale(1.055)}}
 @keyframes reflection{from{background-position:100% 0}to{background-position:0 0}}
