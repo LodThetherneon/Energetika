@@ -1,0 +1,5 @@
+.env
+.env.*
+.netlify/
+dist/
+node_modules/

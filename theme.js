@@ -1,0 +1,93 @@
+﻿function setDark(active) {
+  document.documentElement.classList.toggle('dark', active)
+  const theme = document.querySelector('#theme')
+  if (theme) {
+    theme.setAttribute('aria-pressed', String(active))
+    const title = active ? 'Világos mód' : 'Sötét mód'
+    if (theme.querySelector('svg')) {
+      theme.title = title
+      theme.setAttribute('aria-label', title)
+    } else theme.textContent = title
+  }
+}
+try { setDark(localStorage.getItem('dark') === 'true') } catch {}
+document.addEventListener('DOMContentLoaded', () => {
+  const button = document.querySelector('#theme')
+  if (!button) return
+  setDark(document.documentElement.classList.contains('dark'))
+  button.onclick = () => {
+    const active = !document.documentElement.classList.contains('dark')
+    setDark(active)
+    try { localStorage.setItem('dark', String(active)) } catch {}
+  }
+})
+document.addEventListener('DOMContentLoaded', () => {
+  if (!document.querySelector('#toggle')) return
+  const header = document.querySelector('header')
+  const toggle = document.querySelector('#toggle')
+  const mobile = matchMedia('(max-width: 930px)')
+  const drawer = document.createElement('dialog')
+  drawer.id = 'mobile-menu'
+  drawer.setAttribute('aria-label', 'Menü')
+  drawer.innerHTML = `
+    <div class="drawer-panel">
+      <button class="drawer-close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg>Bezárás</button>
+      <nav aria-label="Mobilmenü"></nav>
+      <a class="drawer-phone" href="tel:+36202289575">+36 20 228 9575</a>
+    </div>`
+  document.body.append(drawer)
+  toggle.setAttribute('aria-controls', drawer.id)
+  toggle.setAttribute('aria-haspopup','dialog')
+  const links = drawer.querySelector('nav')
+  const home = document.querySelector('#kezdolap') ? '#kezdolap' : 'index.html#kezdolap'
+  links.innerHTML = '<a href="' + home + '">Kezdőlap</a>'
+  for (const link of header.querySelectorAll('nav a')) {
+    links.append(link.cloneNode(true))
+    if (link.getAttribute('href') === 'palyazatiras.html') {
+      links.insertAdjacentHTML('beforeend','<a href="wekerle-plusz.html">Wekerle Plusz</a><a href="otthon-start.html">Otthon Start</a>')
+    }
+  }
+  for (const [i,link] of [...links.children].entries()) link.style.setProperty('--order',i)
+  let timer
+  function finish() {
+    clearTimeout(timer)
+    drawer.close()
+    drawer.classList.remove('closing')
+    toggle.setAttribute('aria-expanded','false')
+    document.documentElement.classList.remove('drawer-open')
+  }
+  function dismiss() {
+    if (!drawer.open || drawer.classList.contains('closing')) return
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finish()
+    drawer.classList.add('closing')
+    timer = setTimeout(finish,230)
+  }
+  toggle.onclick = () => {
+    if (!mobile.matches || drawer.open) return
+    document.documentElement.classList.add('drawer-open')
+    toggle.setAttribute('aria-expanded','true')
+    drawer.showModal()
+    drawer.scrollTop = 0
+  }
+  drawer.oncancel = event => {
+    event.preventDefault()
+    dismiss()
+  }
+  drawer.onclick = event => {
+    if (event.target.closest('a')) finish()
+    else if (event.target === drawer || event.target.closest('button')) dismiss()
+  }
+  function updateHeader() {
+    const compact = header.classList.contains('scrolled')
+    const next = !mobile.matches && scrollY > (compact ? 4 : 16)
+    if (next !== compact) header.classList.toggle('scrolled', next)
+  }
+  mobile.addEventListener('change', () => {
+    if (drawer.open) finish()
+    updateHeader()
+  })
+  addEventListener('pagehide', () => { if (drawer.open) finish() })
+  addEventListener('pageshow', updateHeader)
+  addEventListener('scroll', updateHeader, { passive:true })
+  updateHeader()
+})
