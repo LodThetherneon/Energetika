@@ -48,14 +48,14 @@ export default async function handle(request) {
   }
   const {name,email,phone,telepules,propertyType,propertySize,message} = data
   const failure = () => respond(503, 'A küldést nem sikerült megerősíteni. Kérem, keressen telefonon vagy emailben.')
-  const secret = process.env.RESEND_API_KEY
-  if (!secret) return failure()
   try {
     const verified = await verifyTurnstile(fields.get('cf-turnstile-response'), new URL(request.url).hostname)
     if (!verified) return respond(403, 'A biztonsági ellenőrzés lejárt vagy sikertelen. Kérem, próbálja újra.')
   } catch {
     return respond(503, 'A biztonsági ellenőrzés átmenetileg nem elérhető. Kérem, próbálja újra később.')
   }
+  const secret = process.env.RESEND_API_KEY?.trim()
+  if (!secret) return failure()
   const text = [
     'Szolgáltatás / ' + data.serviceName, 'Név / ' + name, 'Email / ' + email, phone && 'Telefon / ' + phone,
     telepules && 'Település / ' + telepules, propertyType && 'Ingatlan / ' + propertyType,

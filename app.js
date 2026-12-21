@@ -423,6 +423,10 @@ async function loadVerification() {
     const response = await fetch('/api/turnstile', {signal:AbortSignal.timeout(9000)})
     if (!response.ok) throw new Error()
     const config = await response.json()
+    if (config.mailUnavailable) {
+      document.querySelector('#mailNotice').hidden = false
+      form.querySelector('.btn').disabled = true
+    }
     if (config.enabled === false) return showVerification('off')
     if (!config.siteKey) throw new Error()
     siteKey = config.siteKey

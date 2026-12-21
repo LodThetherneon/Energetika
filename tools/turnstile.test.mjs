@@ -36,6 +36,10 @@ test('Turnstile configuration, Siteverify checks and mail gate', async t => {
   assert.equal((await send()).status,503)
   process.env.TURNSTILE_SECRET_KEY='mock-secret'
   assert.deepEqual(await read().json(),{enabled:true,siteKey:'public'})
+  delete process.env.RESEND_API_KEY
+  assert.equal((await read().json()).mailUnavailable,true)
+  assert.equal((await send()).status,403)
+  process.env.RESEND_API_KEY='mock'
   for (const token of ['', 'a'.repeat(2049)]) assert.equal((await send(token)).status,403)
   assert.equal(checks,0)
   const valid={success:true,action:'ajanlat',hostname:'localhost'}
