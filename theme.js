@@ -91,3 +91,23 @@ document.addEventListener('DOMContentLoaded', () => {
   addEventListener('scroll', updateHeader, { passive:true })
   updateHeader()
 })
+// Ajánlatkérő nyíl: kattintáskor kilövi a csíkokat, majd továbbvisz
+document.addEventListener('click', event => {
+  const cta = event.target.closest('.energy-cta')
+  if (!cta || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  cta.classList.remove('fire')
+  void cta.offsetWidth
+  cta.classList.add('fire')
+  if (!cta.href || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+  event.preventDefault()
+  const samePage = cta.pathname === location.pathname && cta.search === location.search && cta.hash
+  setTimeout(() => {
+    const target = samePage && document.querySelector(cta.hash)
+    if (!target) return location.assign(cta.href)
+    history.pushState(null, '', cta.hash)
+    target.scrollIntoView({behavior:'smooth'})
+  }, 380)
+})
+document.addEventListener('animationend', event => {
+  if (event.animationName === 'cta-press') event.target.classList.remove('fire')
+})

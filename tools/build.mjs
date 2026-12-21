@@ -1,6 +1,7 @@
 ﻿import { mkdir, copyFile, readdir } from 'node:fs/promises'
 await mkdir('dist/images',{recursive:true})
-for (const file of ['robots.txt','sitemap.xml','index.html','sutik.html','wekerle-plusz.html','otthon-start.html','palyazatiras.html','tanusitvany.html','images/tanusitvanminta.jpg','koszonjuk.html','impresszum.html','adatkezeles.html','style.css','app.js','validation.js','theme.js','analytics.js']) {
+await mkdir('dist/fonts',{recursive:true})
+for (const file of ['robots.txt','sitemap.xml','index.html','sutik.html','wekerle-plusz.html','otthon-start.html','palyazatiras.html','tanusitvany.html','images/tanusitvanminta.jpg','fonts/inter-display-600.woff2','koszonjuk.html','impresszum.html','adatkezeles.html','style.css','app.js','validation.js','theme.js','analytics.js']) {
   await copyFile(file,'dist/'+file)
 }
 for (const image of await readdir('images')) {

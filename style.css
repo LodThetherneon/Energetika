@@ -1,4 +1,6 @@
-﻿*{box-sizing:border-box}
+﻿/* Címek: Apple-eszközön a rendszer SF Pro betűje, máshol az Inter Display */
+@font-face{font-family:"Inter Display";src:url(fonts/inter-display-600.woff2) format("woff2");font-weight:600;font-display:swap}
+*{box-sizing:border-box}
 :root{--page-gutter:max(4%, (100% - 1480px)/2);--ink:#16251e;--accent:#14752b;--ease:cubic-bezier(.2,.8,.2,1);scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;color:var(--ink);font:500 17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable","Segoe UI",system-ui,Arial,sans-serif}
 a,button{color:inherit;text-decoration:none;cursor:pointer}
@@ -37,7 +39,8 @@ nav a:hover,.link,.number,output{color:var(--accent)}
 .person{width:fit-content;font-size:18px}
 .person img{width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:50% 37%;border:2px solid white;box-shadow:0 4px 14px #14386020}
 h1,h2,h3,p{margin:0}
-h1{font-size:clamp(72px,6.45vw,108px);line-height:1.01;letter-spacing:-.058em;font-weight:700;margin:24px 0}
+h1,h2{font-family:-apple-system,BlinkMacSystemFont,"Inter Display","Segoe UI",system-ui,Arial,sans-serif}
+h1{font-size:clamp(72px,6.45vw,108px);line-height:1.05;letter-spacing:-.035em;font-weight:600;margin:24px 0}
 p{color:#49574e;margin:16px 0 24px;max-width:52ch}
 .copy p{font-size:clamp(17px,1.35vw,22px);max-width:30em;font-weight:550;line-height:1.55;color:#293a32}
 .actions{gap:14px;margin-top:32px}
@@ -58,7 +61,7 @@ p{color:#49574e;margin:16px 0 24px;max-width:52ch}
 .btn:active,button:active{transform:scale(.97)}
 .block{padding-block:clamp(64px,8vw,140px)}
 .split{display:grid;grid-template-columns:40% 1fr;gap:9%;align-items:start}
-h2{font-size:clamp(38px,4vw,70px);font-weight:600;letter-spacing:-.048em;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(38px,4vw,70px);font-weight:600;letter-spacing:-.032em;line-height:1.12;text-wrap:balance}
 h3{font-size:25px;letter-spacing:-.035em}
 .link{display:inline-flex;font-weight:750;gap:14px;overflow-wrap:anywhere;max-width:100%}
 .rates article div,.heading,.controls{display:flex;justify-content:space-between;align-items:center;gap:16px}
@@ -503,10 +506,10 @@ header.wrap.scrolled::before{opacity:1;transition-delay:.08s}
 }
 @keyframes house-zoom{0%,100%{transform:scale(1)}50%{transform:scale(1.055)}}
 @keyframes hotel-zoom{0%,100%{transform:scale(1.22)}50%{transform:scale(1.31)}}
-.copy h1{font-size:clamp(62px,6.45vw,108px)}
-.copy h1 span{display:block;color:#126453;font-size:.57em;letter-spacing:-.043em;font-weight:600;line-height:1.2;margin-top:.18em}
+.copy h1{font-size:clamp(60px,6.25vw,106px)}
+.copy h1 span{display:block;color:#126453;font-size:.56em;letter-spacing:-.03em;font-weight:600;line-height:1.2;margin-top:.18em}
 .dark .copy h1 span{color:#8edbc3}
-@media(max-width:700px){.copy h1{font-size:clamp(40px,13.3vw,74px)}}
+@media(max-width:700px){.copy h1{font-size:clamp(39px,12.8vw,74px)}}
 @media(min-width:931px) and (max-height:800px){
  .copy h1{font-size:clamp(55px,5.95vw,78px);margin:14px 0}
  .copy p{margin:12px 0}
@@ -680,3 +683,37 @@ html.drawer-open,html:has(#cookie-settings[open]){overflow:hidden}
 .reviews strong span{color:var(--accent);font-size:21px;letter-spacing:3px}
 .reviews .link{font-size:16px}
 @media(max-width:740px){.reviews{flex-direction:column;align-items:start}}
+/* Ajánlatot kérek: energiacímke-nyíl */
+.btn.energy-cta{--h:60px;--r:17px;--c1:#0d4a44;--c2:#14785a;color:white;height:var(--h);padding:0;gap:0;background:none;border:0;box-shadow:none;overflow:visible;
+ filter:drop-shadow(0 6px 10px #073f382e);transition:transform .45s var(--ease),filter .45s var(--ease)}
+.btn.energy-cta::before{content:none}
+.energy-cta .label{position:relative;overflow:hidden;display:flex;align-items:center;height:100%;padding:0 10px 0 26px;white-space:nowrap;
+ border-radius:var(--r) 0 0 var(--r);background:linear-gradient(90deg,var(--c1),var(--c2));box-shadow:inset 0 1px 0 #ffffff2e}
+.energy-cta .tip .body{fill:var(--c2);stroke:var(--c2)}
+.grant-contact .btn.energy-cta{--c1:#f4fffb;--c2:#cdeedd;color:#113e34;background:none}
+#contactForm .btn.energy-cta{padding:0}#contactForm .btn.energy-cta{min-width:0;gap:0}#contactForm .energy-cta .label{flex:1;min-width:0;justify-content:center;text-align:center;white-space:normal;line-height:1.2}
+.energy-cta .label::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff42 50%,transparent 65%);transform:translateX(-110%)}
+.btn.energy-cta .tip{width:calc(var(--h) * 1.5);height:var(--h);margin-left:-.5px;overflow:visible;stroke-width:2;stroke-linejoin:round;transition:none}
+.energy-cta .tip path{transition:transform .45s var(--ease)}
+.energy-cta .c2{transition-delay:.04s}.energy-cta .c3{transition-delay:.08s}
+@media(hover:hover){
+ .btn.energy-cta:hover{transform:translateY(-3px);filter:drop-shadow(0 16px 18px #073f3842) drop-shadow(0 3px 12px #8cc63f38);box-shadow:none}
+ .btn.energy-cta:hover .tip{transform:none}
+ .energy-cta:hover .label::after{transform:translateX(110%);transition:transform .8s var(--ease)}
+ .energy-cta:hover .c1{--o:4.5px}.energy-cta:hover .c2{--o:9px}.energy-cta:hover .c3{--o:13.5px}
+}
+.energy-cta .tip path[class]{transform:translateX(var(--o,0))}
+.btn.energy-cta:active{transform:translateY(-1px) scale(.97);filter:drop-shadow(0 5px 8px #073f3838)}
+.energy-cta.fire{animation:cta-press .62s var(--ease)}
+.energy-cta.fire .tip path[class]{animation:cta-shot .62s cubic-bezier(.5,0,.3,1) both}
+.energy-cta.fire .c2{animation-delay:.06s}.energy-cta.fire .c3{animation-delay:.12s}
+.energy-cta.fire .label::after{animation:cta-shine .62s var(--ease)}
+@keyframes cta-press{30%{transform:scale(.96)}62%{transform:translateX(4px) scale(1.01)}}
+@keyframes cta-shot{
+ 40%{transform:translateX(calc(var(--o,0px) + 30px));opacity:0}
+ 41%{transform:translateX(-18px);opacity:0}
+ 100%{transform:translateX(var(--o,0));opacity:1}}
+@keyframes cta-shine{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+@media(max-width:700px){.copy .actions{flex-wrap:wrap;row-gap:12px}.btn.energy-cta{--h:52px;--r:15px}.energy-cta .label{padding:0 8px 0 18px}}
+@media(max-width:365px){.energy-cta .label{padding:0 6px 0 13px}}
+@media(max-width:420px){.btn.energy-cta{max-width:100%;min-width:0}.energy-cta .label{min-width:0;white-space:normal;line-height:1.15}}
