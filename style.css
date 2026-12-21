@@ -55,6 +55,7 @@ p{color:#49574e;margin:16px 0 24px;max-width:52ch}
 @keyframes arrive{from{opacity:0;transform:translateY(22px)}}
 @media(hover:hover){
  .btn:hover,.call:hover,button:hover{transform:translateY(-3px)}
+ form #property:hover{transform:none}
  .link:hover{transform:translateX(5px)}
  .rail a:hover img{transform:scale(1.055)}
 }
@@ -702,7 +703,6 @@ html.drawer-open,html:has(#cookie-settings[open]){overflow:hidden}
  .btn.energy-cta:hover{transform:translateY(-3px);filter:drop-shadow(0 16px 18px #073f3842) drop-shadow(0 3px 12px #8cc63f38);box-shadow:none}
  .btn.energy-cta:hover .tip{transform:none}
  .btn.energy-cta:hover{--tm:var(--m1);--mw:calc(var(--h) * 11 / 6);--ext:calc(var(--h) / -3)}
- .btn.energy-cta:hover::after{background-position-x:0%;transition:background-position .9s cubic-bezier(.4,0,.2,1)}
  .energy-cta:hover .c1{--o:4.5px}.energy-cta:hover .c2{--o:9px}.energy-cta:hover .c3{--o:13.5px}
 }
 .energy-cta .tip path[class]{transform:translateX(var(--o,0))}
@@ -714,14 +714,14 @@ html.drawer-open,html:has(#cookie-settings[open]){overflow:hidden}
 @media(max-width:420px){.btn.energy-cta{max-width:100%;min-width:0}.energy-cta .label{min-width:0;white-space:normal;line-height:1.15}}
 /* Vissza az oldal tetejére */
 button.to-top{position:fixed;z-index:3;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));
- width:50px;height:50px;justify-content:center;border-radius:16px;color:#fff;border:1px solid #ffffff2e;
- background:linear-gradient(145deg,#1a8466,#0d4a44);box-shadow:0 8px 22px #073f3840,inset 0 1px 1px #ffffff47;
+ width:50px;height:50px;justify-content:center;border-radius:16px;color:#0b4a3d;border:1px solid #ffffff9e;
+ background:linear-gradient(145deg,#b4f3d9,#6fd6ae);box-shadow:0 8px 22px #0b6a5038,inset 0 1px 1px #ffffffb3;
  opacity:0;visibility:hidden;transform:translateY(14px) scale(.9);
  transition:opacity .3s,transform .4s var(--ease),box-shadow .3s,visibility 0s .4s}
-.dark button.to-top{background:linear-gradient(145deg,#1f9a76,#0f5148);color:#fff;border-color:#ffffff33;box-shadow:0 8px 22px #0006,inset 0 1px 1px #ffffff40}
+.dark button.to-top{background:linear-gradient(145deg,#a3ecd0,#5cc89f);color:#093f34;border-color:#ffffff66;box-shadow:0 8px 22px #0007,inset 0 1px 1px #ffffff99}
 button.to-top.show{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .4s var(--ease),box-shadow .3s,visibility 0s}
 button.to-top svg{width:22px;height:22px;stroke-width:2.2}
-@media(hover:hover){button.to-top.show:hover{transform:translateY(-3px);box-shadow:0 14px 28px #073f384d,0 0 0 4px #8cc63f2e,inset 0 1px 1px #ffffff47}}
+@media(hover:hover){button.to-top.show:hover{transform:translateY(-3px);box-shadow:0 14px 28px #0b6a504d,0 0 0 4px #6fd6ae40,inset 0 1px 1px #ffffffb3}}
 button.to-top.show:active{transform:scale(.94)}
 body:has(.cookie-banner:not([hidden])) button.to-top,body:has(.cookie-notice:not([hidden])) button.to-top,html.drawer-open button.to-top{opacity:0;visibility:hidden}
 @media(max-width:540px){button.to-top{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:46px;height:46px;border-radius:14px}}
