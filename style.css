@@ -278,8 +278,13 @@ header .call,.dark header .call,header #theme,.dark header #theme,header #toggle
 }
 header .call{margin-left:auto;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
 header .brand{margin-right:auto}
+.facebook{display:inline-flex;align-items:center;gap:8px}
+.facebook svg{width:22px;height:22px;flex:none;fill:currentColor;stroke:none}
+header .facebook{justify-content:center;width:44px;height:44px;flex:none;margin-left:8px;color:#10715a}
+.dark header .facebook{color:var(--accent)}
+header .facebook:hover{color:var(--accent)}
 header #theme,header #toggle{width:44px;flex:none}
-header #theme{margin-left:14px}
+header #theme{margin-left:0}
 #theme svg{fill:transparent;transition:fill .24s}
 .dark #theme svg{fill:currentColor}
 header #theme:hover{transform:none}
@@ -308,10 +313,12 @@ header #theme:hover,header .call:hover{color:var(--accent)}
 
  header .call span{display:none}
  header .call{width:44px}
+ header .facebook{margin-left:0}
  header #theme{margin-left:0}
 }
 @media(max-width:930px){
  header.wrap.glass{padding:10px var(--page-gutter)}
+ header .facebook{display:none}
  header.wrap.scrolled::after{clip-path:inset(6px 1.6% 2px round 12px)}
 }
 @media(max-width:700px){
@@ -600,7 +607,9 @@ html.drawer-open,html:has(#cookie-settings[open]){overflow:hidden}
 #mobile-menu nav{position:static;display:flex;align-items:stretch;flex-direction:column;gap:0;background:none;box-shadow:none;font-size:clamp(18px,2.7vh,24px);font-weight:550;letter-spacing:-.025em}
 #mobile-menu nav a{padding:8px 0;min-height:45px}
 #mobile-menu a:hover,#mobile-menu a:focus-visible{color:#a7e4c4}
-.drawer-phone{border-top:1px solid #ffffff35;padding-top:18px;font-size:17px}
+.drawer-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ffffff35;padding-top:12px}
+.drawer-phone{font-size:17px}
+.drawer-foot .facebook{justify-content:center;width:44px;height:44px;margin-left:-10px}
 @media(prefers-reduced-motion:no-preference){
  #mobile-menu[open]{animation:drawer-in .42s var(--ease) both}
  #mobile-menu[open] nav a{animation:link-in .36s var(--ease) calc(.08s + var(--order) * 32ms) backwards}

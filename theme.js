@@ -33,7 +33,10 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="drawer-panel" tabindex="-1" autofocus>
       <button class="drawer-close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg>Bezárás</button>
       <nav aria-label="Mobilmenü"></nav>
-      <a class="drawer-phone" href="tel:+36202289575">+36 20 228 9575</a>
+      <div class="drawer-foot">
+        <a class="facebook" href="https://www.facebook.com/profile.php?id=100071476152463&amp;locale=hu_HU" target="_blank" rel="noopener" aria-label="Facebook-oldal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.88 11.85v-8.38H7.08V12h3.04V9.36c0-3 1.8-4.67 4.54-4.67 1.31 0 2.68.24 2.68.24v2.95h-1.51c-1.49 0-1.95.92-1.95 1.87V12h3.32l-.53 3.47h-2.79v8.38A12 12 0 0 0 24 12Z"/></svg></a>
+        <a class="drawer-phone" href="tel:+36202289575">+36 20 228 9575</a>
+      </div>
     </div>`
   document.body.append(drawer)
   toggle.setAttribute('aria-controls', drawer.id)
