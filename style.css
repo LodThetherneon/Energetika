@@ -42,7 +42,7 @@ h1,h2,h3,p{margin:0}
 h1,h2{font-family:-apple-system,BlinkMacSystemFont,"Inter Display","Segoe UI",system-ui,Arial,sans-serif}
 h1{font-size:clamp(72px,6.45vw,108px);line-height:1.05;letter-spacing:-.035em;font-weight:600;margin:24px 0}
 p{color:#49574e;margin:16px 0 24px;max-width:52ch}
-.copy p{font-size:clamp(17px,1.35vw,22px);max-width:30em;font-weight:550;line-height:1.55;color:#293a32}
+.copy p{font-size:clamp(17px,1.35vw,23px);max-width:30em;font-weight:550;line-height:1.55;color:#293a32}
 .actions{gap:14px;margin-top:32px}
 .btn{justify-content:center;gap:18px;border-radius:17px;padding:0 26px;height:60px;font-size:17px;font-weight:730}
 
@@ -419,6 +419,13 @@ header.wrap::before{
 header.wrap.scrolled::before{opacity:1;transition-delay:.08s}
 @media(max-width:930px){header.wrap::before{inset:6px 1.6% 2px;border-radius:12px}}
 @media(max-width:700px){header.wrap::before{inset:5px 1.5% 1px;border-radius:11px}}
+/* Az Árak csak szöveg és nyíl, a kattintható terület gombméretű */
+.copy .btn.glass{background:none;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.copy .btn.glass svg{transition:transform .35s var(--ease)}
+@media(hover:hover){
+.copy .btn.glass:hover{transform:none;color:var(--accent)}
+.copy .btn.glass:hover svg{transform:translateY(4px)}
+}
 .grant-link{margin-top:18px;font-size:16px;color:#0a5847}
 .dark .grant-link{color:#acf3d8}
 @media(min-width:931px) and (max-width:990px){header nav{font-size:14px;gap:12px}}
@@ -514,12 +521,13 @@ header.wrap.scrolled::before{opacity:1;transition-delay:.08s}
 }
 @keyframes house-zoom{0%,100%{transform:scale(1)}50%{transform:scale(1.055)}}
 @keyframes hotel-zoom{0%,100%{transform:scale(1.22)}50%{transform:scale(1.31)}}
-.copy h1{font-size:clamp(60px,6.25vw,106px)}
-.copy h1 span{display:block;color:#126453;font-size:.56em;letter-spacing:-.03em;font-weight:600;line-height:1.2;margin-top:.18em}
+.copy h1{font-size:clamp(76px,min(8.7vw,16.4vh),160px);line-height:.94;margin:8px 0 22px}
+.copy h1 span{display:block;color:#126453;font-size:.36em;letter-spacing:-.03em;font-weight:600;line-height:1.2;margin-top:.42em}
 .dark .copy h1 span{color:#8edbc3}
-@media(max-width:700px){.copy h1{font-size:clamp(39px,12.8vw,74px)}}
+@media(max-width:930px){.copy h1{font-size:10vw}}
+@media(max-width:700px){.copy h1{font-size:min(17.6vw,118px)}.copy h1 span{font-size:.41em}}
 @media(min-width:931px) and (max-height:800px){
- .copy h1{font-size:clamp(55px,5.95vw,78px);margin:14px 0}
+ .copy h1{font-size:clamp(76px,min(8.5vw,14.4vh),128px);margin:14px 0}
  .copy p{margin:12px 0}
  .copy .actions{margin-top:16px}
  .grant-link{margin-top:12px}
@@ -763,9 +771,8 @@ body:has(.cookie-banner:not([hidden])) button.to-top,body:has(.cookie-notice:not
  .dark .stats.glass{background:#1c1c1ee6}
 }
 @media(max-width:700px){.summary::after{border-radius:20px}}
-/* Hero: indented copy and seamless image fade */
+/* Hero: seamless image fade */
 @media(min-width:701px){
- .copy{padding-left:clamp(28px,3.2vw,60px)}
  .dark #kezdolap{background:#000}
  #kezdolap .villa{
   -webkit-mask-image:linear-gradient(90deg,#0000,#00000008 6%,#0000001f 12%,#00000047 19%,#0000007d 26%,#000000b5 33%,#000000e0 40%,#000000f7 47%,#000 54%);
